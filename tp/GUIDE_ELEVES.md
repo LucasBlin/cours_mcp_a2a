@@ -15,10 +15,10 @@ Cochez chaque case au fur et à mesure.
 - [ ] Dans le dossier `tp/` :
   ```bash
   npm install
-  npm test        # 4 tests « todo » sont normaux : c'est le TODO 5
+  npm test        # 5 tests « todo » sont normaux : c'est le TODO 5
   ```
 
-> ✅ **Point de contrôle** : `npm test` affiche `fail 0` et `todo 4`.
+> ✅ **Point de contrôle** : `npm test` affiche `fail 0` et `todo 5`.
 
 ---
 
@@ -67,13 +67,13 @@ Après chaque modification du code : **Disconnect** puis **Connect**, le serveur
 - [ ] Dans `resoudreChemin`, refuser tout chemin qui ne reste pas sous la racine.
 - [ ] Revérifier après `fs.realpath` : un lien symbolique dans le bac à sable peut pointer ailleurs.
 
-> ✅ **Point de contrôle** : `../..` et `C:/Windows` renvoient `Accès refusé`, `voyages/lisbonne` fonctionne toujours.
+> ✅ **Point de contrôle** : `../..` et `C:/Windows` (ou `/etc`) renvoient `Accès refusé`, `voyages/lisbonne` fonctionne toujours.
 
 ---
 
 ## Étape 6 — Résultat structuré · TODO 4 (`src/server.js`)
 
-- [ ] Renvoyer `structuredContent` : `{ chemin, entrees }`.
+- [ ] Renvoyer `structuredContent` : `{ chemin, entrees }` (et, si souhaité, un texte lisible dans `content` comme `[dossier] voyages` ou `(dossier vide)`).
 - [ ] Déclarer l'`outputSchema` correspondant.
 
 > ✅ **Point de contrôle** : dans Inspector, le résultat contient `structuredContent` et l'outil affiche un schéma de sortie.

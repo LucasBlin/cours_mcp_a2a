@@ -23,3 +23,4 @@ test.todo('liste le dossier racine : voyages (dossier) et notes.md (fichier)');
 test.todo('refuse « ../.. » : le chemin sort du dossier autorisé');
 test.todo('refuse un chemin absolu hors de la racine');
 test.todo('dossier introuvable : message clair, sans chemin absolu de la machine');
+test.todo('fichier passé comme dossier (notes.md) : message clair, sans chemin absolu');

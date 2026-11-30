@@ -39,6 +39,15 @@ test('dossier introuvable : message clair, sans chemin absolu de la machine', as
   });
 });
 
+test('fichier passé comme dossier (notes.md) : message clair, sans chemin absolu', async () => {
+  // given / when / then
+  await assert.rejects(listerDossier(racine, 'notes.md'), (erreur) => {
+    assert.match(erreur.message, /pas un dossier/);
+    assert.ok(!erreur.message.includes(racine));
+    return true;
+  });
+});
+
 test('bonus : refuse un lien symbolique qui pointe hors de la racine', async () => {
   // given : une racine temporaire contenant un lien vers la racine du disque
   const racineTemporaire = await realpath(await mkdtemp(join(tmpdir(), 'tp-mcp-')));

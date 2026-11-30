@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCP & A2A — Master IA</title>
+<title>MCP &amp; A2A — Master IA</title>
 <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/white.css">
 <link rel="stylesheet" href="custom.css">
@@ -45,7 +45,7 @@
 <tr><td>04</td><td>TP</td><td>Écrire un serveur MCP et le tester sans LLM.</td></tr>
 </tbody>
 </table>
-<aside class="notes">Répartition indicative : 15 min pour le problème, 30 min pour MCP, 20 min pour A2A, 10 min pour la comparaison, 45 min de TP.</aside>
+<aside class="notes">Répartition indicative : 10 min pour le problème, 30 min pour MCP, 20 min pour A2A, 15 min pour la comparaison et l’exercice, 45 min de TP (120 min au total).</aside>
 </section>
 
 <section>
@@ -73,7 +73,7 @@
 <ol>
 <li><strong>Question</strong> : l’utilisateur tape sa question dans l’application.</li>
 <li><strong>Question + outils</strong> : l’application l’envoie au modèle, avec la liste des outils disponibles : « tu peux appeler meteo(ville, date), voici ce qu’il fait ». Le modèle ne connaît que ces descriptions.</li>
-<li><strong>Demande d’appel</strong> : le modèle ne sait pas la météo, il répond donc par un message structuré : « appelle meteo avec ville = Lyon, date = demain ». C’est une donnée, pas une action : le modèle n’a rien exécuté.</li>
+<li><strong>Demande d’appel</strong> : le modèle ne connaît pas la météo, il répond donc par un message structuré : « appelle meteo avec ville = Lyon, date = demain ». C’est une donnée, pas une action : le modèle n’a rien exécuté.</li>
 <li><strong>L’application exécute</strong> : c’est elle qui appelle vraiment l’API météo, après avoir vérifié qu’elle a le droit de le faire et que les arguments sont valides.</li>
 <li><strong>Résultat</strong> : l’API répond « 14 °C, pluie ».</li>
 <li><strong>Résultat au modèle</strong> : l’application renvoie ce résultat au modèle, dans la suite de la conversation.</li>
@@ -181,9 +181,9 @@
 <rect class="blue" x="370" y="70" width="170" height="56"/><text x="455" y="98">Client MCP 1</text>
 <rect class="blue" x="370" y="180" width="170" height="56"/><text x="455" y="208">Client MCP 2</text>
 <rect class="blue" x="370" y="290" width="170" height="56"/><text x="455" y="318">Client MCP 3</text>
-<line class="e flow" x1="540" y1="90" x2="700" y2="90" marker-end="url(#ah)"/><line class="e flow" x1="700" y1="106" x2="540" y2="106" marker-end="url(#ah)"/><text class="l" x="630" y="68">stdio</text>
-<line class="e flow" x1="540" y1="200" x2="700" y2="200" marker-end="url(#ah)"/><line class="e flow" x1="700" y1="216" x2="540" y2="216" marker-end="url(#ah)"/><text class="l" x="630" y="178">stdio</text>
-<line class="e flow" x1="540" y1="310" x2="700" y2="310" marker-end="url(#ah)"/><line class="e flow" x1="700" y1="326" x2="540" y2="326" marker-end="url(#ah)"/><text class="l" x="630" y="288">HTTP</text>
+<line class="e flow" x1="540" y1="90" x2="700" y2="90" marker-end="url(#ah)"/><line class="e flow" x1="700" y1="106" x2="540" y2="106" marker-end="url(#ah)"/><text class="l" x="620" y="68">stdio</text>
+<line class="e flow" x1="540" y1="200" x2="700" y2="200" marker-end="url(#ah)"/><line class="e flow" x1="700" y1="216" x2="540" y2="216" marker-end="url(#ah)"/><text class="l" x="620" y="178">stdio</text>
+<line class="e flow" x1="540" y1="310" x2="700" y2="310" marker-end="url(#ah)"/><line class="e flow" x1="700" y1="326" x2="540" y2="326" marker-end="url(#ah)"/><text class="l" x="620" y="288">HTTP</text>
 <rect class="ink" x="700" y="70" width="210" height="56"/><text x="805" y="98">Serveur fichiers</text>
 <rect class="ink" x="700" y="180" width="210" height="56"/><text x="805" y="208">Serveur base SQL</text>
 <rect class="ink" x="700" y="290" width="210" height="56"/><text x="805" y="318">Serveur tickets</text>
@@ -216,7 +216,7 @@
 <thead><tr><th>Primitive</th><th>Sert à</th><th>Qui décide ?</th><th>Exemple</th></tr></thead>
 <tbody>
 <tr><td>Tool</td><td>Agir ou calculer.</td><td>Le <strong>modèle</strong>, sous contrôle de l’hôte</td><td>Serveur GitHub : le modèle appelle <code>create_issue</code> quand la conversation le demande<br><em>TP : <code>lister_dossier</code></em></td></tr>
-<tr><td>Resource</td><td>Lire une donnée désignée par une URI.</td><td>L’<strong>application</strong> hôte</td><td>IDE : joint au contexte le fichier ouvert, <code>file:///projet/README.md</code><br><em>TP, bonus : <code>file://voyages/rome/itineraire.md</code></em></td></tr>
+<tr><td>Resource</td><td>Lire une donnée désignée par une URI.</td><td>L’<strong>application</strong> hôte</td><td>IDE : joint au contexte le fichier ouvert, <code>file:///projet/README.md</code><br><em>TP, bonus : <code>file:///voyages/rome/itineraire.md</code></em></td></tr>
 <tr><td>Prompt</td><td>Proposer un modèle de demande paramétré.</td><td>L’<strong>utilisateur</strong>, via une commande</td><td>Claude Code : un prompt « revue de PR » apparaît comme commande <code>/mcp__github__revue_pr</code><br><em>TP, bonus : <code>/resumer-voyage destination=Rome</code></em></td></tr>
 </tbody>
 </table>
@@ -257,7 +257,7 @@ serveStdio(() =&gt; {
 });</code></pre></div>
 </div>
 <p class="code-result"><strong>Même résultat métier.</strong> Côté MCP, le nom, la description et le schéma sont découvrables à l’exécution par n’importe quel client compatible.</p>
-<aside class="notes">Les exemples supposent une fonction métier et les dépendances installées. Une API peut publier un contrat OpenAPI ; la différence tient à la découverte à l’exécution et au cycle d’intégration standardisé, pas à une supériorité technique. Extraits pédagogiques : pas de gestion d’erreur ni de validation côté Express. Le SDK v2 (@modelcontextprotocol/server) implémente la révision 2026-07-28 ; le paquet v1 @modelcontextprotocol/sdk s’arrête à 2025-11-25. serveStdio reçoit une fabrique de serveurs : il sert un client récent (server/discover) comme un client de l’ancienne génération (initialize). Un server.connect(new StdioServerTransport()) ne servirait que l’ancienne génération.</aside>
+<aside class="notes">Les exemples supposent une fonction métier et les dépendances installées. Une API peut publier un contrat OpenAPI ; la différence tient à la découverte à l’exécution et au cycle d’intégration standardisé, pas à une supériorité technique. Extraits pédagogiques : pas de gestion d’erreur explicite (côté Express pas de validation ; côté MCP le SDK v2 convertit une exception levée en résultat isError: true, détaillé en TP). Le SDK v2 (@modelcontextprotocol/server) implémente la révision 2026-07-28 ; le paquet v1 @modelcontextprotocol/sdk s’arrête à 2025-11-25. serveStdio reçoit une fabrique de serveurs : il sert un client récent (server/discover) comme un client de l’ancienne génération (initialize). Un server.connect(new StdioServerTransport()) ne servirait que l’ancienne génération.</aside>
 </section>
 
 <section>
@@ -265,8 +265,7 @@ serveStdio(() =&gt; {
 <div class="grid code-side">
 <pre><code>{
   "name": "chercher_document",
-  "description": "Recherche dans le catalogue
-     interne. Renvoie au plus 10 documents.",
+  "description": "Recherche dans le catalogue interne (max 10).",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -385,13 +384,13 @@ serveStdio(() =&gt; {
 <section>
 <h3>Une frontière de confiance</h3>
 <svg class="dg" viewBox="0 0 1180 96" role="img" aria-label="Chaîne d’attaque par injection indirecte : un contenu non fiable est lu par un serveur MCP, son résultat entre dans le contexte du LLM, qui déclenche un appel vers un outil sortant.">
-<line class="e" x1="200" y1="40" x2="327" y2="40" marker-end="url(#ah)"/><text class="l" x="262" y="18">lecture</text>
-<line class="e" x1="527" y1="40" x2="653" y2="40" marker-end="url(#ah)"/><text class="l" x="589" y="18">résultat</text>
-<line class="e" x1="853" y1="40" x2="980" y2="40" marker-end="url(#ah)"/><text class="l" x="915" y="18">appel induit</text>
-<rect class="soft" x="1" y="4" width="199" height="72"/><text class="d" x="100" y="30">Contenu non fiable</text><text class="d s" x="100" y="54">page, ticket, e-mail</text>
-<rect class="ink" x="327" y="4" width="200" height="72"/><text x="427" y="30">Serveur MCP</text><text class="s" x="427" y="54">renvoie le contenu</text>
-<rect class="blue" x="653" y="4" width="200" height="72"/><text x="753" y="30">Hôte + LLM</text><text class="s" x="753" y="54">lit une instruction cachée</text>
-<rect class="ink" x="980" y="4" width="199" height="72"/><text x="1080" y="30">Outil sortant</text><text class="s" x="1080" y="54">e-mail, requête HTTP</text>
+<line class="e" x1="215" y1="40" x2="323" y2="40" marker-end="url(#ah)"/><text class="l" x="269" y="18">lecture</text>
+<line class="e" x1="537" y1="40" x2="645" y2="40" marker-end="url(#ah)"/><text class="l" x="591" y="18">résultat</text>
+<line class="e" x1="859" y1="40" x2="967" y2="40" marker-end="url(#ah)"/><text class="l" x="913" y="18">appel induit</text>
+<rect class="soft" x="1" y="4" width="214" height="72"/><text class="d" x="108" y="30">Contenu non fiable</text><text class="d s" x="108" y="54">page, ticket, e-mail</text>
+<rect class="ink" x="323" y="4" width="214" height="72"/><text x="430" y="30">Serveur MCP</text><text class="s" x="430" y="54">renvoie le contenu</text>
+<rect class="blue" x="645" y="4" width="214" height="72"/><text x="752" y="30">Hôte + LLM</text><text class="s" x="752" y="54">lit une instruction cachée</text>
+<rect class="ink" x="967" y="4" width="212" height="72"/><text x="1073" y="30">Outil sortant</text><text class="s" x="1073" y="54">e-mail, requête HTTP</text>
 </svg>
 <div class="grid" style="margin-top:14px">
 <div class="card tight"><h3>Risques</h3><ul><li><strong>Injection indirecte</strong> : un résultat d’outil contient des instructions.</li><li><strong>Empoisonnement d’outil</strong> : la description elle-même est hostile, ou change après installation.</li><li><strong>Trio dangereux</strong> : données privées + contenu non fiable + canal de sortie.</li></ul></div>
@@ -431,7 +430,7 @@ serveStdio(() =&gt; {
 <section>
 <h3>Acteurs et découverte</h3>
 <svg class="dg" viewBox="0 0 1180 340" role="img" aria-label="L’utilisateur s’adresse à un agent client. L’agent client lit l’Agent Card publiée par l’agent distant, puis lui envoie un message et reçoit une tâche, des messages et des artefacts. Le fonctionnement interne de l’agent distant n’est pas exposé.">
-<path class="e" d="M420 130 V32 H860" marker-end="url(#ah)"/><text class="l" x="640" y="12">1 · lecture de la carte : compétences, URL, sécurité</text>
+<path class="e" d="M420 130 V32 H860" marker-end="url(#ah)"/><text class="l" x="595" y="12">1 · lecture de la carte : compétences, URL, sécurité</text>
 <line class="e" x1="180" y1="165" x2="310" y2="165" marker-end="url(#ah)"/><text class="l" x="245" y="143">demande</text>
 <line class="e flow" x1="530" y1="156" x2="860" y2="156" marker-end="url(#ah)"/><line class="e flow" x1="860" y1="174" x2="530" y2="174" marker-end="url(#ah)"/>
 <text class="l" x="695" y="134">2 · SendMessage</text><text class="l" x="695" y="198">3 · tâche, messages, artefacts</text>
@@ -460,7 +459,8 @@ serveStdio(() =&gt; {
     "protocolVersion": "1.0" }],
   "capabilities": { "streaming": true,
                     "pushNotifications": false },
-  "defaultInputModes": ["text/plain", "application/pdf"],
+  "defaultInputModes": ["text/plain", "application/pdf",
+                        "application/zip"],
   "defaultOutputModes": ["application/pdf"],
   "skills": [{
     "id": "analyse-contrat",
@@ -492,7 +492,7 @@ serveStdio(() =&gt; {
 </tbody>
 </table>
 <p class="caption">À un message, l’agent distant répond soit par un <strong>Message</strong> direct, soit par une <strong>Task</strong>.</p>
-<aside class="notes">Réponse simple et immédiate : un Message suffit. Travail long ou à suivre : l’agent crée une Task. C’est l’agent distant qui choisit, le client doit gérer les deux cas.</aside>
+<aside class="notes">Réponse simple et immédiate : un Message suffit. Travail long ou à suivre : l’agent crée une Task. C’est l’agent distant qui choisit, le client doit gérer les deux cas. Dans le format ProtoJSON 1.0 (voir SendMessage), les rôles s’écrivent ROLE_USER et ROLE_AGENT, comme TASK_STATE_WORKING pour les états.</aside>
 </section>
 
 <section>
@@ -524,8 +524,8 @@ serveStdio(() =&gt; {
 <rect class="blue" x="60" y="0" width="220" height="46"/><text x="170" y="23">Agent client</text>
 <rect class="ink" x="900" y="0" width="220" height="46"/><text x="1010" y="23">Agent distant</text>
 <line class="e" x1="170" y1="90" x2="1010" y2="90" marker-end="url(#ah)"/><text class="l" x="590" y="76">1 · SendMessage : « Analyse ces trois contrats »</text>
-<line class="e r" x1="1010" y1="134" x2="170" y2="134" marker-end="url(#ah)"/><text class="l" x="590" y="120">2 · Task t-42 · working</text>
-<line class="e r" x1="1010" y1="178" x2="170" y2="178" marker-end="url(#ah)"/><text class="l" x="590" y="164">3 · Task t-42 · input-required : « Quel droit applicable ? »</text>
+<line class="e r" x1="1010" y1="134" x2="170" y2="134" marker-end="url(#ah)"/><text class="l" x="590" y="120">2 · Tâche t-42 · working</text>
+<line class="e r" x1="1010" y1="178" x2="170" y2="178" marker-end="url(#ah)"/><text class="l" x="590" y="164">3 · Tâche t-42 · input-required : « Quel droit applicable ? »</text>
 <line class="e" x1="170" y1="222" x2="1010" y2="222" marker-end="url(#ah)"/><text class="l" x="590" y="208">4 · SendMessage (taskId : t-42) : « Droit français »</text>
 <line class="e r" x1="1010" y1="266" x2="170" y2="266" marker-end="url(#ah)"/><text class="l" x="590" y="252">5 · mise à jour d’état : working</text>
 <line class="e r" x1="1010" y1="310" x2="170" y2="310" marker-end="url(#ah)"/><text class="l" x="590" y="296">6 · artefact : rapport.pdf · completed</text>
@@ -569,7 +569,7 @@ serveStdio(() =&gt; {
 <section class="chapter" data-background-color="#175bff">
 <h2><span class="number">03</span>Choisir et combiner</h2>
 <p>Deux protocoles complémentaires, et des questions encore ouvertes.</p>
-<aside class="notes">Environ 10 min. Partie de synthèse et de prise de recul : comparaison terme à terme, architecture combinée, critères pour trancher entre outil et agent, limites ouvertes, puis une question de conception à traiter en binôme pendant 5 minutes.</aside>
+<aside class="notes">Environ 15 min. Partie de synthèse et de prise de recul : comparaison terme à terme, architecture combinée, critères pour trancher entre outil et agent, limites ouvertes, puis une question de conception à traiter en binôme pendant 5 minutes et sa mise en commun.</aside>
 </section>
 
 <section>
@@ -619,13 +619,13 @@ serveStdio(() =&gt; {
 <tbody>
 <tr><td>Demande</td><td>Arguments typés, résultat prévisible</td><td>Objectif ouvert, à interpréter</td></tr>
 <tr><td>Durée</td><td>Millisecondes à secondes</td><td>Minutes à jours, avec suivi</td></tr>
-<tr><td>Interaction</td><td>Un appel, une réponse</td><td>Plusieurs tours, précisions possibles</td></tr>
+<tr><td>Interaction</td><td>Un appel, une réponse (élicitation ponctuelle)</td><td>Plusieurs tours, précisions possibles</td></tr>
 <tr><td>Propriété</td><td>Capacité que l’on maîtrise ou que l’on audite</td><td>Système d’une autre équipe, logique privée</td></tr>
 <tr><td>Coût</td><td>Pas de LLM supplémentaire</td><td>Au moins un LLM de plus : coût, latence, variance</td></tr>
 </tbody>
 </table>
 <p class="caption">Règle du cours précédent, inchangée : commencer par la solution la plus simple qui satisfait le besoin.</p>
-<aside class="notes">La frontière est une décision de conception, pas une propriété technique : un même service de recherche peut être exposé comme outil (requête → documents) ou comme agent (question → synthèse sourcée). Faire discuter la salle sur un exemple : un service de traduction, un service de réservation de voyage.</aside>
+<aside class="notes">La frontière est une décision de conception, pas une propriété technique : un même service de recherche peut être exposé comme outil (requête → documents) ou comme agent (question → synthèse sourcée). Nuance sur l’interaction : depuis 2026-07-28, MCP permet aussi une élicitation ponctuelle (input_required), mais destinée à l’utilisateur humain, pas à une négociation autonome entre agents. Faire discuter la salle sur un exemple : un service de traduction, un service de réservation de voyage.</aside>
 </section>
 
 <section>
@@ -636,7 +636,7 @@ serveStdio(() =&gt; {
 <div class="card tight"><h3>Coût</h3><ul><li>Contexte consommé par les descriptions d’outils.</li><li>Appels LLM multipliés par la délégation.</li></ul></div>
 <div class="card tight"><h3>Maturité</h3><ul><li>Spécifications récentes, ruptures entre révisions.</li><li>Registres, observabilité et gouvernance encore en construction.</li></ul></div>
 </div>
-<aside class="notes">Slide de prise de recul pour le niveau master. Ces questions sont de bons sujets de mémoire ou de veille. Identité : sur une chaîne de délégation, chaque saut peut perdre l’identité de l’utilisateur d’origine (B ne connaît que A) ou au contraire transmettre trop de droits (A passe son jeton complet à B) ; c’est le problème du « confused deputy », un intermédiaire de confiance qu’on amène à agir avec des droits qui ne sont pas ceux du demandeur. Déclaratif : la signature d’une Agent Card prouve qui l’a publiée, pas que son contenu est vrai ; une annotation « lecture seule » sur un outil est une indication du serveur, à ignorer si le serveur n’est pas de confiance. Fiabilité : le calcul à 90 % suppose des erreurs indépendantes, c’est un ordre de grandeur ; en pratique un agent peut aussi rattraper l’erreur d’un autre, ou l’amplifier. Avec A2A, l’évaluation se fait sur les artefacts et les états de la tâche : vérifier le résultat (provenance, cohérence, conformité à la demande) plutôt que le processus. Rappeler que les protocoles FIPA ont échoué en partie par excès de complexité : l’adoption se joue sur la simplicité d’implémentation.</aside>
+<aside class="notes">Slide de prise de recul pour le niveau master. Ces questions sont de bons sujets de mémoire ou de veille. Identité : sur une chaîne de délégation, chaque saut peut perdre l’identité de l’utilisateur d’origine (B ne connaît que A) ou au contraire transmettre trop de droits (A passe son jeton complet à B) ; c’est le problème du « confused deputy », un intermédiaire de confiance qu’on amène à agir avec des droits qui ne sont pas ceux du demandeur. Déclaratif : la signature d’une Agent Card prouve qui l’a publiée, pas que son contenu est vrai ; une annotation « lecture seule » sur un outil est une indication du serveur, à ignorer si le serveur n’est pas de confiance. Fiabilité : le calcul à 90 % suppose des erreurs indépendantes, c’est un ordre de grandeur ; en pratique un agent peut aussi rattraper l’erreur d’un autre, ou l’amplifier. Avec A2A, l’évaluation se fait sur les artefacts et les états de la tâche : vérifier le résultat (provenance, cohérence, conformité à la demande) plutôt que le processus. Rappeler que les protocoles FIPA ont échoué en partie par excès de complexité : l’adoption se joue sur la simplicité d’implémentation. Les sujets d’observabilité, de coûts et de mise en production des agents sont traités dans le cours suivant (« Déploiement et industrialisation d’un système IA »).</aside>
 </section>
 
 <section>
@@ -659,7 +659,7 @@ serveStdio(() =&gt; {
 <h3>Mission : donner accès aux fichiers</h3>
 <p>En binôme, compléter un serveur MCP local qui expose l’outil <strong>lister_dossier</strong>.</p>
 <ul>
-<li>Déclarer la description et le schéma d’entrée.</li>
+<li>Déclarer la description, le schéma d’entrée et le schéma de sortie (<code>structuredContent</code>).</li>
 <li>Lister un dossier : nom et type de chaque entrée.</li>
 <li>Empêcher le serveur de sortir de son dossier autorisé.</li>
 <li>Tester avec MCP Inspector, sans assistant ni clé d’API.</li>
@@ -676,7 +676,7 @@ serveStdio(() =&gt; {
 <tr><td>Valide</td><td><code>.</code> puis <code>voyages/lisbonne</code></td><td>La liste des entrées</td></tr>
 <tr><td>Introuvable</td><td><code>voyages/tokyo</code></td><td>Erreur explicite, sans chemin absolu</td></tr>
 <tr><td>Pas un dossier</td><td><code>notes.md</code></td><td>Erreur explicite</td></tr>
-<tr><td>Évasion</td><td><code>../..</code> ou <code>C:/Windows</code></td><td>Accès refusé</td></tr>
+<tr><td>Évasion</td><td><code>../..</code>, <code>C:/Windows</code> ou <code>/etc</code></td><td>Accès refusé</td></tr>
 </tbody>
 </table>
 <p class="caption">Tester l’évasion <strong>avant</strong> de la corriger : que voit-on ? Qu’en ferait un modèle manipulé par une injection de prompt ?</p>
@@ -691,7 +691,7 @@ serveStdio(() =&gt; {
 <tr><td>5 min</td><td><code>npm run inspect</code> : se connecter au squelette avec Inspector.</td></tr>
 <tr><td>10 min</td><td>Décrire l’outil et son schéma, puis lister le dossier.</td></tr>
 <tr><td>15 min</td><td>Constater l’évasion, puis protéger les chemins.</td></tr>
-<tr><td>10 min</td><td>Tester les quatre cas et lire les messages JSON-RPC échangés.</td></tr>
+<tr><td>10 min</td><td>Ajouter <code>structuredContent</code> / <code>outputSchema</code>, tester les quatre cas et lire le JSON-RPC.</td></tr>
 <tr><td>5 min</td><td>Restitution : rôles de l’hôte, du client et du serveur dans ce que vous avez observé.</td></tr>
 </tbody>
 </table>
@@ -726,7 +726,7 @@ serveStdio(() =&gt; {
 <section>
 <h2>Questions ?</h2>
 <p>Quel outil ou quel agent connecteriez-vous à votre projet ?</p>
-<aside class="notes">Clôture de la séance. Si la salle reste silencieuse, s’appuyer sur la question affichée et faire préciser à chaque réponse s’il s’agit d’un outil MCP ou d’un agent A2A, et pourquoi.</aside>
+<aside class="notes">Clôture de la séance. Si la salle reste silencieuse, s’appuyer sur la question affichée et faire préciser à chaque réponse s’il s’agit d’un outil MCP ou d’un agent A2A, et pourquoi. Ouverture vers les séances suivantes : déployer, observer et maîtriser les coûts d’un système IA en production, puis automatiser les tests et la QA avec des agents.</aside>
 </section>
 
 </div></div>

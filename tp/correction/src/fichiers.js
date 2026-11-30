@@ -9,12 +9,13 @@ function estSousRacine(racine, cible) {
 const MESSAGES_ERREUR = {
   ENOENT: (chemin) => `Dossier introuvable : « ${chemin} »`,
   ENOTDIR: (chemin) => `« ${chemin} » n'est pas un dossier`,
-  EACCES: (chemin) => `Lecture non autorisée par le système : « ${chemin} »`
+  EACCES: (chemin) => `Lecture non autorisée par le système : « ${chemin} »`,
+  EPERM: (chemin) => `Lecture non autorisée par le système : « ${chemin} »`
 };
 
 function erreurLisible(erreur, chemin) {
   const message = MESSAGES_ERREUR[erreur.code];
-  return message ? new Error(message(chemin)) : erreur;
+  return new Error(message ? message(chemin) : `Impossible de lire « ${chemin} »`);
 }
 
 export async function resoudreChemin(racine, chemin) {
