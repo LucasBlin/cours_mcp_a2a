@@ -1,6 +1,6 @@
 # Cours MCP & A2A — Master IA
 
-Présentation Reveal.js locale : introduction aux protocoles MCP et A2A pour des étudiants de master, à la suite du cours « Architectures & patterns des systèmes agentiques » (`../iut_mas`) et avant « Déploiement & industrialisation d’un système IA » (`../cours_deploiement_cicd`) et « Automatiser le développement avec l’IA : tests et chaîne de QA » (`../cours_ia_tests_qa`). Environ 1 h 15 de cours et 45 min de TP.
+Présentation Reveal.js locale : introduction aux protocoles MCP et A2A pour des étudiants de master, à la suite du cours « Architectures & patterns des systèmes agentiques » (`../cours_systemes_agentiques`) et avant « Déploiement & industrialisation d’un système IA » (`../cours_deploiement_cicd`) et « Automatiser le développement avec l’IA : tests et chaîne de QA » (`../cours_ia_tests_qa`). Environ 1 h 15 de cours et 45 min de TP.
 
 ## Plan
 
